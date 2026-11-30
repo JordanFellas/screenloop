@@ -30,17 +30,20 @@ def handle(cfg, do_act):
     result = brain.ask(img, cfg)
     explanation = brain.explain(result, cfg)
     show(result, explanation)
-    notes.log(result, explanation, cfg)
-    if not do_act:
-        return
+    gate = result["review"] or result["confidence"] < cfg["min_confidence"]
+    acted = False
+    if do_act:
+        if gate:
+            print("PAUSED: low confidence or flagged. Enter = act anyway, anything else = skip.")
+            if not input("> ").strip():
+                acted = True
+        else:
+            acted = True
+        if acted:
+            import act  # late import so read-only mode doesn't need an input backend
 
-    if result["review"] or result["confidence"] < cfg["min_confidence"]:
-        print("PAUSED: low confidence or flagged. Enter = act anyway, anything else = skip.")
-        if input("> ").strip():
-            return
-    import act  # late import so read-only mode doesn't need an input backend
-
-    print(act.apply(result, cfg, offset))
+            print(act.apply(result, cfg, offset))
+    notes.log(result, explanation, cfg, acted=acted, gate=gate)
 
 
 def main():

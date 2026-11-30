@@ -16,7 +16,7 @@ def answer_of(r):
     return r.get("fill") or ""
 
 
-def log(result, explanation, cfg):
+def log(result, explanation, cfg, acted=False, gate=False):
     entry = {
         "t": time.strftime(LOG_TIME_FORMAT),
         "question": result["text"],
@@ -26,6 +26,8 @@ def log(result, explanation, cfg):
         "explanation": explanation,
         "confidence": result["confidence"],
         "review": result["review"],
+        "acted": acted,
+        "gated": gate,
     }
     with open(cfg["log_path"], "a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
