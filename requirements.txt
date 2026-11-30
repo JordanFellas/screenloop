@@ -1,0 +1,6 @@
+mss
+pydirectinput
+anthropic
+keyboard
+pillow
+pyautogui

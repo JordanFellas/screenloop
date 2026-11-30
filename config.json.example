@@ -1,0 +1,27 @@
+{
+  "api_key": "",
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 2000,
+  "explain_max_tokens": 400,
+  "api_retries": 1,
+  "monitor": 1,
+  "region": null,
+  "field_bbox": null,
+  "target_window_title": "",
+  "hotkey": "f9",
+  "quit_key": "f10",
+  "calibrate_key": "f8",
+  "min_confidence": 0.75,
+  "weak_threshold": 0.8,
+  "timings": {
+    "move_settle_s": 0.08,
+    "post_click_s": 0.1,
+    "key_delay_s": 0.02,
+    "key_jitter_s": 0.02,
+    "action_pause_s": 0.02,
+    "calibrate_debounce_s": 0.2,
+    "calibrate_check_s": 1.0
+  },
+  "log_path": "study_log.jsonl",
+  "notes_export_path": "study_notes.md"
+}
