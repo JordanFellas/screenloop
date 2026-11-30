@@ -32,6 +32,11 @@ DEFAULTS = {
     "calibrate_key": "f8",
     "min_confidence": 0.75,  # below this, or review=true, the tool pauses
     "weak_threshold": 0.8,  # notes.py quiz/export treat anything under this as "weak"
+    "stable_retries": 5,  # PROFILE: frames to compare before treating the screen as settled
+    "stable_delay_s": 0.25,
+    "hash_grid": 32,
+    "change_timeout_s": 10.0,
+    "poll_s": 0.3,
     "timings": {
         "move_settle_s": 0.08,  # PROFILE: wait after moving the mouse, before clicking
         "post_click_s": 0.1,  # PROFILE: wait after a click before typing

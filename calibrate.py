@@ -7,7 +7,7 @@ import pyautogui  # only used to read the cursor position, never to send input
 
 import act
 import capture
-import profile as P
+import env_profile as P
 
 
 def wait_for_key(cfg, prompt):

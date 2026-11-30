@@ -6,7 +6,7 @@ from pathlib import Path
 import anthropic
 
 import capture
-import profile as P
+import env_profile as P
 
 ROOT = Path(__file__).parent
 

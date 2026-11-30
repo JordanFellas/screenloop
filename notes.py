@@ -5,7 +5,7 @@ import sys
 import time
 from pathlib import Path
 
-import profile as P
+import env_profile as P
 
 LOG_TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
 

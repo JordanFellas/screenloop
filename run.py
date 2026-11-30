@@ -8,7 +8,7 @@ import keyboard
 import brain
 import capture
 import notes
-import profile as P
+import env_profile as P
 
 
 def show(result, explanation):

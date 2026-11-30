@@ -13,6 +13,11 @@
   "calibrate_key": "f8",
   "min_confidence": 0.75,
   "weak_threshold": 0.8,
+  "stable_retries": 5,
+  "stable_delay_s": 0.25,
+  "hash_grid": 32,
+  "change_timeout_s": 10.0,
+  "poll_s": 0.3,
   "timings": {
     "move_settle_s": 0.08,
     "post_click_s": 0.1,

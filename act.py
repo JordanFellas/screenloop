@@ -4,7 +4,7 @@ import random
 import time
 
 import capture  # noqa: F401  (sets DPI awareness before any coordinates are used)
-import profile as P
+import env_profile as P
 
 if P.CLIPBOARD_AVAILABLE:
     raise RuntimeError("CLIPBOARD_AVAILABLE=True is reserved. This build only types.")
