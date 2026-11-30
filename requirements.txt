@@ -1,0 +1,6 @@
+mss
+pydirectinput
+openai
+keyboard
+pillow
+pyautogui
