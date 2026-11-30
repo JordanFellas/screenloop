@@ -1,14 +1,15 @@
-"""Sends a screenshot to Claude, gets back strict JSON."""
+"""Sends a screenshot to Gemini via the OpenAI-compatible endpoint. Strict JSON back."""
 import json
 import re
 from pathlib import Path
 
-import anthropic
+from openai import OpenAI
 
 import capture
 import env_profile as P
 
 ROOT = Path(__file__).parent
+BASE = "https://generativelanguage.googleapis.com/v1beta/openai/"  # PROFILE: provider endpoint
 
 
 def _system():
@@ -16,11 +17,11 @@ def _system():
 
 
 def _client(cfg):
-    return anthropic.Anthropic(api_key=cfg["api_key"] or None)
+    return OpenAI(base_url=BASE, api_key=cfg["api_key"])
 
 
 def _text(resp):
-    return "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+    return resp.choices[0].message.content or ""
 
 
 def _parse(raw):
@@ -28,7 +29,7 @@ def _parse(raw):
     start, end = raw.find("{"), raw.rfind("}")
     if start == -1 or end == -1:
         raise ValueError("no JSON in reply")
-    return json.loads(raw[start : end + 1])
+    return json.loads(raw[start:end + 1])
 
 
 def _clean(d):
@@ -54,27 +55,26 @@ def _clean(d):
         "review": bool(d.get("review", False)),
     }
     if kind == "choice" and pick is None:
-        out["review"] = True  # nothing to click, so a human has to look
+        out["review"] = True
     return out
 
 
 def ask(img, cfg):
-    """img is a native-res PIL image. Returns the cleaned result dict."""
     client = _client(cfg)
+    b64 = capture.to_png_b64(img)
     content = [
-        {
-            "type": "image",
-            "source": {"type": "base64", "media_type": "image/png", "data": capture.to_png_b64(img)},
-        },
+        {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}},
         {"type": "text", "text": f"Screenshot is {img.width}x{img.height} px. JSON only."},
     ]
     raw = ""
     for _ in range(1 + cfg["api_retries"]):
-        resp = client.messages.create(
+        resp = client.chat.completions.create(
             model=cfg["model"],
             max_tokens=cfg["max_tokens"],
-            system=_system(),
-            messages=[{"role": "user", "content": content}],
+            messages=[
+                {"role": "system", "content": _system()},
+                {"role": "user", "content": content},
+            ],
         )
         raw = _text(resp)
         try:
@@ -92,10 +92,12 @@ def explain(result, cfg):
     )
     if not answer:
         return ""
-    resp = _client(cfg).messages.create(
+    resp = _client(cfg).chat.completions.create(
         model=cfg["model"],
         max_tokens=cfg["explain_max_tokens"],
-        system=cfg["explain_prompt"],
-        messages=[{"role": "user", "content": f"Question: {result['text']}\nAnswer: {answer}"}],
+        messages=[
+            {"role": "system", "content": cfg["explain_prompt"]},
+            {"role": "user", "content": f"Question: {result['text']}\nAnswer: {answer}"},
+        ],
     )
     return _text(resp).strip()

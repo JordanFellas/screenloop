@@ -18,7 +18,7 @@ VISION_PROMPT_PATH = "vision_prompt.txt"
 # ---- Defaults. config.json overrides any key. ------------------------------
 DEFAULTS = {
     "api_key": "",
-    "model": "claude-sonnet-5-5",
+    "model": "gemini-2.5-flash",
     "max_tokens": 2000,
     "explain_max_tokens": 400,
     "explain_prompt": "Explain in 2-4 plain sentences why this answer is right, so a student learns the idea. No preamble.",

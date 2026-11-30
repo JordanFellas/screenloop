@@ -1,6 +1,6 @@
 mss
 pydirectinput
-anthropic
+openai
 keyboard
 pillow
 pyautogui
